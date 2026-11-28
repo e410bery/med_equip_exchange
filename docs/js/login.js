@@ -32,7 +32,7 @@ document.getElementById("login-form")
         // Only return to known frontend pages on this site.
         const allowedPaths = new Set([
           "/",
-          "/products",
+          "/docs/products.html",
           "/docs/index.html",
           "/docs/cart.html",
           "/docs/item.html",

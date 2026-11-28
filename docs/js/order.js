@@ -20,7 +20,7 @@ function renderConfirmation(order) {
   banner.replaceChildren(
     el("strong", {}, "Thank you! Your order has been placed. "),
     `${money(order.total)} was paid from your balance. Sellers have been notified and will fulfill each item. `,
-    el("a", { href: "/products" }, "Continue browsing"),
+    el("a", { href: "/docs/products.html" }, "Continue browsing"),
   );
   banner.hidden = false;
 }
