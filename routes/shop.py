@@ -11,17 +11,22 @@ bp = Blueprint("shop", __name__, url_prefix="/api")
 
 def get_cart_id(user_id):
     """The buyer's open cart (orders row with placed_at NULL), created on first use.
-    It lives in the database, so it persists across sessions and devices."""
-    execute(
-        """
-        INSERT INTO orders (buyer_id) VALUES (%s)
-        ON CONFLICT (buyer_id) WHERE placed_at IS NULL DO NOTHING
-        """,
-        (user_id,),
-    )
-    return query_one(
-        "SELECT id FROM orders WHERE buyer_id = %s AND placed_at IS NULL", (user_id,)
-    )["id"]
+    It lives in the database, so it persists across sessions and devices.
+    If a checkout places the cart between the two statements, the SELECT finds
+    nothing, so try again and a new cart gets created."""
+    while True:
+        execute(
+            """
+            INSERT INTO orders (buyer_id) VALUES (%s)
+            ON CONFLICT (buyer_id) WHERE placed_at IS NULL DO NOTHING
+            """,
+            (user_id,),
+        )
+        cart = query_one(
+            "SELECT id FROM orders WHERE buyer_id = %s AND placed_at IS NULL", (user_id,)
+        )
+        if cart:
+            return cart["id"]
 
 
 def lock_cart(user_id):
