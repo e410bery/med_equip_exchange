@@ -62,6 +62,10 @@ CREATE INDEX items_manufacturer_idx ON items (manufacturer_id);
 CREATE INDEX items_location_idx ON items (location);
 CREATE INDEX items_seller_idx ON items (seller_id);
 
+-- A seller can't have two active listings of the same item in the same condition.
+CREATE UNIQUE INDEX items_no_duplicate_listing
+    ON items (seller_id, condition, LOWER(name), LOWER(COALESCE(model, ''))) WHERE is_active;
+
 -- placed_at NULL = the buyer's cart; set to a timestamp at checkout.
 CREATE TABLE orders (
     id SERIAL PRIMARY KEY,

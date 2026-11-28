@@ -41,6 +41,8 @@ def text_field(data, key, required=True, max_len=None):
             raise ApiError(f"{key} is required")
         return None
     value = str(value).strip()
+    if "\x00" in value:
+        raise ApiError(f"{key} contains an invalid character")
     if max_len and len(value) > max_len:
         raise ApiError(f"{key} must be at most {max_len} characters")
     return value

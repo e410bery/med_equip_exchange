@@ -4,7 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 from flask import Blueprint, g, jsonify, request
-from psycopg.errors import CheckViolation, ForeignKeyViolation
+from psycopg.errors import CheckViolation, ForeignKeyViolation, UniqueViolation
 
 from db import execute, query, query_one, transaction
 from helpers import (
@@ -86,6 +86,8 @@ def save_listing(sql, params):
         raise ApiError("category_id or manufacturer_id does not exist")
     except CheckViolation:
         raise ApiError("invalid values: quantity can't be negative, and rentable items need a rental_rate")
+    except UniqueViolation:
+        raise ApiError("you already list this item in this condition; restock that listing instead", 409)
 
 
 @bp.get("/listings")
@@ -115,16 +117,6 @@ def my_listings():
 @bp.post("/listings")
 def create_listing():
     fields = listing_fields(body(), partial=False)
-    duplicate = query_one(
-        """
-        SELECT id FROM items
-        WHERE seller_id = %s AND is_active AND condition = %s
-          AND LOWER(name) = LOWER(%s) AND LOWER(COALESCE(model, '')) = LOWER(COALESCE(%s, ''))
-        """,
-        (g.user["id"], fields["condition"], fields["name"], fields["model"]),
-    )
-    if duplicate:
-        raise ApiError("you already list this item in this condition; restock that listing instead", 409)
     columns = ", ".join(fields)
     values = ", ".join(f"%({key})s" for key in fields)
     item = save_listing(
