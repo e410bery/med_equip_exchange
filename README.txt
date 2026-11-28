@@ -46,7 +46,7 @@ Zhong Zhao - Browse and search equipment
   Built equipment browsing with keyword search, filters (category,
   manufacturer, condition, location, price), sorting, and pagination,
   and connected listings to the cart.
-  Endpoint: routes/products.py
+  Endpoint: routes/catalog.py
     GET    /api/items
   Frontend: docs/products.html, docs/js/products.js, docs/css/products.css
 

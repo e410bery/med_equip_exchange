@@ -208,7 +208,7 @@ async function loadItem() {
       ),
       el(
         "p",
-        {},
+        { class: "item-price" },
         el("strong", {}, money(item.price)),
         ` · ${item.quantity} in stock`
       ),
@@ -227,7 +227,7 @@ async function loadItem() {
         {},
         item.avg_rating == null
           ? "No equipment ratings yet."
-          : `${item.avg_rating}/5 · ${item.review_count} reviews`
+          : `${item.avg_rating}/5 · ${item.review_count} review${item.review_count === 1 ? "" : "s"}`
       ),
       purchase,
       item.is_active && item.rental_units > 0

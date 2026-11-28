@@ -71,6 +71,7 @@ CREATE TABLE orders (
 
 -- At most one open cart per buyer.
 CREATE UNIQUE INDEX orders_one_cart_per_buyer ON orders (buyer_id) WHERE placed_at IS NULL;
+CREATE INDEX orders_buyer_idx ON orders (buyer_id);
 
 -- unit_price is NULL while in a cart and frozen at checkout.
 -- fulfilled_at is set by the seller; an order is complete once every line has one.
@@ -98,6 +99,8 @@ CREATE TABLE item_reviews (
     UNIQUE (reviewer_id, item_id)
 );
 
+CREATE INDEX item_reviews_item_idx ON item_reviews (item_id);
+
 CREATE TABLE seller_reviews (
     id SERIAL PRIMARY KEY,
     reviewer_id INT NOT NULL REFERENCES users(id),
@@ -110,6 +113,8 @@ CREATE TABLE seller_reviews (
     CHECK (reviewer_id <> seller_id)
 );
 
+CREATE INDEX seller_reviews_seller_idx ON seller_reviews (seller_id);
+
 CREATE TABLE maintenance_records (
     id SERIAL PRIMARY KEY,
     item_id INT NOT NULL REFERENCES items(id) ON DELETE CASCADE,
@@ -120,6 +125,8 @@ CREATE TABLE maintenance_records (
     CHECK (next_due IS NULL OR next_due > performed_on)
 );
 
+CREATE INDEX maintenance_records_item_idx ON maintenance_records (item_id);
+
 CREATE TABLE certifications (
     id SERIAL PRIMARY KEY,
     item_id INT NOT NULL REFERENCES items(id) ON DELETE CASCADE,
@@ -129,6 +136,8 @@ CREATE TABLE certifications (
     expires_on DATE NOT NULL,
     CHECK (expires_on > issued_on)
 );
+
+CREATE INDEX certifications_item_idx ON certifications (item_id);
 
 -- Each rentable item has units numbered 1..rental_units. The EXCLUDE constraint
 -- makes the database itself reject two rentals of the same unit on overlapping
@@ -150,3 +159,5 @@ CREATE TABLE rentals (
         daterange(start_date, end_date, '[]') WITH &&
     )
 );
+
+CREATE INDEX rentals_renter_idx ON rentals (renter_id);

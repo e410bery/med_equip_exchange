@@ -47,14 +47,6 @@ document.getElementById("compare-clear").addEventListener("click", () => {
 
 updateComparison();
 
-function currency(value) {
-  return Number(value).toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-  });
-}
-
-
 function node(tag, text, className) {
   const element = document.createElement(tag);
 
@@ -184,7 +176,7 @@ async function load() {
         item.avg_rating == null
           ? "No reviews yet"
           : `${item.avg_rating}/5 · ` +
-            `${item.review_count} reviews`;
+            `${item.review_count} review${item.review_count === 1 ? "" : "s"}`;
 
       card.append(
         node("span", item.category, "badge"),
@@ -200,7 +192,7 @@ async function load() {
 
         node(
           "p",
-          currency(item.price),
+          money(item.price),
           "price"
         ),
 
@@ -328,14 +320,14 @@ async function showDetail(id) {
 
       node(
         "p",
-        `${currency(item.price)} · ` +
+        `${money(item.price)} · ` +
         `${item.quantity} in stock · ` +
         `${item.condition} · ${item.location}`
       ),
       node(
         "p",
         item.is_active && item.rental_units > 0
-          ? `${currency(item.rental_rate)}/day · ${item.rental_units} available for rent`
+          ? `${money(item.rental_rate)}/day · ${item.rental_units} available for rent`
           : "Unavailable for rent"
       ),
 

@@ -59,13 +59,6 @@ function goToLogin() {
 }
 
 
-function requireLogin() {
-  // The server checks the session cookie.
-  // A protected API request redirects to login on HTTP 401.
-  return true;
-}
-
-
 function money(value) {
   return Number(value).toLocaleString("en-US", {
     style: "currency",
@@ -119,8 +112,18 @@ function showError(message) {
 
 async function setUpHeader() {
   const nav = document.querySelector("header nav");
+  if (nav && !nav.querySelector('a[href$="seller.html"]')) {
+    nav.append(el("a", { href: "/docs/seller.html" }, "Sell"));
+  }
   if (nav && !nav.querySelector('a[href$="user.html"]')) {
     nav.append(el("a", { href: "/docs/user.html" }, "User"));
+  }
+
+  // Highlight the nav link for the current page.
+  for (const link of nav ? nav.querySelectorAll("a") : []) {
+    if (link.pathname === location.pathname) {
+      link.setAttribute("aria-current", "page");
+    }
   }
   const slot = document.getElementById("account");
 

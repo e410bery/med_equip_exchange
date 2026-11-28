@@ -28,7 +28,7 @@ async function loadComparison() {
         (item) =>
           item.avg_rating == null
             ? "No ratings"
-            : `${item.avg_rating}/5 (${item.review_count} reviews)`,
+            : `${item.avg_rating}/5 (${item.review_count} review${item.review_count === 1 ? "" : "s"})`,
       ],
       ["Valid certifications", (item) => item.valid_certifications],
       ["Last maintenance", (item) => item.last_maintenance],
