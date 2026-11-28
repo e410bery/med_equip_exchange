@@ -5,7 +5,7 @@ GitHub: https://github.com/e410bery/med_equip_exchange
 # Zhong Zhao
 MS2: Designed page-by-page visuals for "Home", "Log In", "Register", "Profile and Organization Settings", "Browse Equipment / Search Results", "Equipment Listing Detail", "Seller Profile", "Shopping Cart", and "Checkout".
 
-MS3: Implemented the products browsing page and a SQL-backed API supporting keyword search, combined filters, price sorting, and pagination. Users can enter an integer k to display the top k most expensive listings, view equipment specifications, maintenance history, and certifications, and add items to their cart after logging in. The page uses shared website styling and connects to the homepage and cart through common navigation.
+MS3: Implemented the products browsing page and a SQL-backed API supporting keyword search, combined filters, price sorting, and pagination. Users can view equipment specifications, maintenance history, and certifications, and add items to their cart after logging in. The page uses shared website styling and connects to the homepage and cart through common navigation.
 
 MS4: Implemented equipment review creation, editing, and deletion, expanded item details to display specifications and records, and added public seller profiles with seller reviews. Added selection and side-by-side comparison for 2–4 items. Consolidated equipment search under /api/items while preserving existing filters and validation.
 
@@ -60,7 +60,6 @@ as "Deleted User" to preserve order, listing, rental, and received review links.
 Personal information and balance are cleared, login is disabled, existing sessions
 are invalidated, and listings are deactivated. The original email can be reused.
 No schema migration is required; an empty password hash marks anonymous accounts.
-Run isolated tests with `python -m unittest discover -s tests`.
 
 All routes return JSON. Logging in sets a session cookie, so requests that need
 a user (marked 🔒) must send cookies (`fetch(url, {credentials: "include"})`).
@@ -70,7 +69,7 @@ Money is returned as strings like `"189.99"`; dates as `"2026-11-03"`.
 | Feature | Route |
 |---|---|
 | B1 accounts | `POST /api/register` `{email, password, full_name, address, organization?}` · `POST /api/login` `{email, password}` · `POST /api/logout` · 🔒 `GET /api/me` · 🔒 `PATCH /api/me` `{full_name?, email?, address?, organization?}` · 🔒 `DELETE /api/me` `{password}` · 🔒 `POST /api/me/password` `{current_password, new_password}` · 🔒 `POST /api/me/balance` `{amount}` |
-| B2 browse | `GET /api/items?q=&category_id=&manufacturer_id=&seller_id=&condition=&location=&min_price=&max_price=&in_stock=1&rentable=1&sort=name\|price_asc\|price_desc\|newest\|rating&page=&per_page=` · `GET /api/filters` (dropdown options) | certified=1 |
+| B2 browse | `GET /api/items?q=&category_id=&manufacturer_id=&seller_id=&condition=&location=&min_price=&max_price=&in_stock=1&rentable=1&certified=1&sort=name\|price_asc\|price_desc\|newest\|rating&page=&per_page=` · `GET /api/filters` (dropdown options) |
 | B3 detail | `GET /api/items/<id>` (specs, seller, avg rating, reviews, maintenance, certifications, related) · `GET /api/sellers/<id>` |
 | B4 listings | 🔒 `GET /api/seller/listings` · 🔒 `POST /api/seller/listings` · 🔒 `PATCH /api/seller/listings/<id>` · 🔒 `DELETE /api/seller/listings/<id>` |
 | B5 cart | 🔒 `GET /api/cart` · 🔒 `POST /api/cart/items` `{item_id, quantity}` · 🔒 `PATCH /api/cart/items/<item_id>` `{quantity}` · 🔒 `DELETE /api/cart/items/<item_id>` · 🔒 `POST /api/checkout` |

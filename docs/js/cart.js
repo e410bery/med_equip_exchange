@@ -133,4 +133,4 @@ function render(cart) {
   summary.hidden = false;
 }
 
-if (requireLogin()) loadCart();
+loadCart();

@@ -41,16 +41,6 @@ CERT_STATUS_SQL = """
 """
 
 
-@bp.get("/categories")
-def categories():
-    return jsonify(query("SELECT id, name FROM categories ORDER BY name"))
-
-
-@bp.get("/manufacturers")
-def manufacturers():
-    return jsonify(query("SELECT id, name FROM manufacturers ORDER BY name"))
-
-
 @bp.get("/filters")
 def filters():
     """Everything a browse page needs to fill its filter dropdowns."""

@@ -35,7 +35,7 @@ function showEmpty() {
 function renderAddress(me) {
   document.getElementById("ship-to").replaceChildren(
     el("strong", {}, me.full_name),
-    me.organization ? el("div", {}, me.organization) : null,
+    ...(me.organization ? [el("div", {}, me.organization)] : []),
     el("div", {}, me.address),
   );
 }

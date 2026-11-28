@@ -7,7 +7,7 @@ function renderReviews(container, data, endpoint, reload, subject) {
       {},
       data.avg_rating == null
         ? "No ratings yet."
-        : `${data.avg_rating}/5 · ${data.review_count} reviews`
+        : `${data.avg_rating}/5 · ${data.review_count} review${data.review_count === 1 ? "" : "s"}`
     )
   );
 

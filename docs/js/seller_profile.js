@@ -29,7 +29,7 @@ async function loadSeller() {
         {},
         seller.avg_rating == null
           ? "No seller ratings yet."
-          : `${seller.avg_rating}/5 · ${seller.review_count} reviews`
+          : `${seller.avg_rating}/5 · ${seller.review_count} review${seller.review_count === 1 ? "" : "s"}`
       )
     );
 
