@@ -32,55 +32,66 @@
   </header>
 
   <main>
-    <h1>Welcome to MedEquip Exchange</h1>
-
-    <p class="muted">
-      Browse medical equipment, inspect listing details,
-      and manage your shopping cart.
-    </p>
-
-    <section class="card">
-      <h2>Find medical equipment</h2>
+    <section class="hero">
+      <h1>Used medical equipment, with the paperwork attached</h1>
 
       <p>
-        Search equipment listings by category,
-        manufacturer, condition, location, and price.
+        Buy, sell, and rent equipment from clinics, labs, and suppliers.
+        Every listing shows its condition, maintenance history,
+        and certifications.
       </p>
 
-      <a class="button" href="/products">
-        Browse equipment
-      </a>
+      <form class="hero-search" action="/products" method="get">
+        <input
+          name="q"
+          type="search"
+          placeholder="Search for a wheelchair, ultrasound, centrifuge…"
+          aria-label="Search equipment"
+        >
+        <button type="submit">Search</button>
+      </form>
     </section>
 
-    <br>
+    <div class="home-grid">
+      <section class="card">
+        <h2>Find medical equipment</h2>
 
-    <section class="card">
-      <h2>Your shopping cart</h2>
+        <p>
+          Search equipment listings by category,
+          manufacturer, condition, location, and price.
+        </p>
 
-      <p>
-        Review selected equipment, update quantities,
-        and see your order total.
-      </p>
+        <a class="button" href="/products">
+          Browse equipment
+        </a>
+      </section>
 
-      <a class="button" href="/docs/cart.html">
-        Open cart
-      </a>
-    </section>
+      <section class="card">
+        <h2>Your shopping cart</h2>
 
-    <br>
+        <p>
+          Review selected equipment, update quantities,
+          and see your order total.
+        </p>
 
-    <section class="card">
-      <h2>Sell equipment</h2>
+        <a class="button" href="/docs/cart.html">
+          Open cart
+        </a>
+      </section>
 
-      <p>
-        Manage your stock, fulfill orders, and see
-        your customers and reviews.
-      </p>
+      <section class="card">
+        <h2>Sell equipment</h2>
 
-      <a class="button" href="/docs/seller.html">
-        Seller dashboard
-      </a>
-    </section>
+        <p>
+          Manage your stock, fulfill orders, and see
+          your customers and reviews.
+        </p>
+
+        <a class="button" href="/docs/seller.html">
+          Seller dashboard
+        </a>
+      </section>
+    </div>
   </main>
 
   <script src="/docs/js/api.js"></script>
