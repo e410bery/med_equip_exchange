@@ -12,31 +12,20 @@ bp = Blueprint("shop", __name__, url_prefix="/api")
 def get_cart_id(user_id):
     """The buyer's open cart (orders row with placed_at NULL), created on first use.
     It lives in the database, so it persists across sessions and devices.
-    If a checkout places the cart between the two statements, the SELECT finds
-    nothing, so try again and a new cart gets created."""
-    while True:
-        execute(
-            """
-            INSERT INTO orders (buyer_id) VALUES (%s)
-            ON CONFLICT (buyer_id) WHERE placed_at IS NULL DO NOTHING
-            """,
-            (user_id,),
-        )
-        cart = query_one(
-            "SELECT id FROM orders WHERE buyer_id = %s AND placed_at IS NULL", (user_id,)
-        )
-        if cart:
-            return cart["id"]
 
-
-def lock_cart(user_id):
-    """Inside a transaction: the buyer's open cart, locked until the transaction ends.
-    Checkout locks the same row, so a cart edit made during a checkout waits for it,
-    then goes into the buyer's new cart instead of the order that was just placed."""
-    while True:
-        cart_id = get_cart_id(user_id)
-        if query_one("SELECT id FROM orders WHERE id = %s AND placed_at IS NULL FOR UPDATE", (cart_id,)):
-            return cart_id
+    One statement finds or creates the cart, and the DO UPDATE locks its row.
+    Inside a transaction that lock lasts until the end. Checkout locks the same
+    row, so a cart edit made during a checkout waits for it, then goes into the
+    buyer's new cart instead of the order that was just placed."""
+    return query_one(
+        """
+        INSERT INTO orders (buyer_id) VALUES (%s)
+        ON CONFLICT (buyer_id) WHERE placed_at IS NULL
+        DO UPDATE SET buyer_id = EXCLUDED.buyer_id
+        RETURNING id
+        """,
+        (user_id,),
+    )["id"]
 
 
 def cart_lines(cart_id):
@@ -98,7 +87,7 @@ def add_to_cart():
     if item["quantity"] == 0:
         raise ApiError("this item is out of stock")
     with transaction():
-        cart_id = lock_cart(g.user["id"])
+        cart_id = get_cart_id(g.user["id"])
         row = query_one(
             """
             INSERT INTO line_items (order_id, item_id, quantity) VALUES (%s, %s, %s)
@@ -118,7 +107,7 @@ def add_to_cart():
 def update_cart_line(item_id):
     quantity = int_field(body(), "quantity", min_value=0, max_value=10000)
     with transaction():
-        cart_id = lock_cart(g.user["id"])
+        cart_id = get_cart_id(g.user["id"])
         if quantity == 0:
             execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
             return jsonify(item_id=item_id, quantity=0)
@@ -135,7 +124,7 @@ def update_cart_line(item_id):
 @login_required
 def remove_from_cart(item_id):
     with transaction():
-        cart_id = lock_cart(g.user["id"])
+        cart_id = get_cart_id(g.user["id"])
         execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
     return jsonify(ok=True)
 
