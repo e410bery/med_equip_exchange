@@ -98,6 +98,8 @@ function pagination() {
 
   document.querySelector("#page").textContent =
     pages ? `Page ${page} of ${pages}` : "No pages";
+
+  document.querySelector(".pagination").hidden = pages <= 1;
 }
 
 
@@ -105,12 +107,17 @@ async function load() {
   const current = ++requestNumber;
 
   error.hidden = true;
-  results.replaceChildren();
+
+  // Placeholder cards while the request is in flight.
+  results.replaceChildren(
+    ...Array.from({ length: 6 }, () =>
+      el("div", { class: "product placeholder" })
+    )
+  );
 
   summary.textContent = "Loading equipment…";
 
-  document.querySelector("#previous").disabled = true;
-  document.querySelector("#next").disabled = true;
+  document.querySelector(".pagination").hidden = true;
 
   const params = parameters();
 
@@ -132,6 +139,7 @@ async function load() {
     }
 
     pages = data.total_pages;
+    results.replaceChildren();
 
     summary.textContent =
       `${data.total} matching listing` +
@@ -262,6 +270,7 @@ async function load() {
       return;
     }
 
+    results.replaceChildren();
     error.textContent = err.message;
     error.hidden = false;
 

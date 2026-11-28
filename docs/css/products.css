@@ -264,3 +264,49 @@
     display: none;
   }
 }
+/* Compare selection bar. */
+.products-page .compare-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.products-page .compare-bar p {
+  flex: 1;
+  margin: 0;
+}
+
+/* Compare checkbox on each card. */
+.products-page #filters .product label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.products-page #filters .product label input {
+  width: auto;
+  margin: 0;
+}
+
+/* Grey cards shown while results load. */
+.products-page .product.placeholder {
+  min-height: 320px;
+  background: linear-gradient(90deg, #f1f4f8 25%, #e6ebf1 50%, #f1f4f8 75%) 0 0 / 200% 100%;
+  animation: placeholder-shimmer 1.2s linear infinite;
+}
+
+@keyframes placeholder-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-page .product.placeholder { animation: none; }
+}
+
+.products-page .pagination[hidden] {
+  display: none;
+}
