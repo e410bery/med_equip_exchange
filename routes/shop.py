@@ -24,6 +24,16 @@ def get_cart_id(user_id):
     )["id"]
 
 
+def lock_cart(user_id):
+    """Inside a transaction: the buyer's open cart, locked until the transaction ends.
+    Checkout locks the same row, so a cart edit made during a checkout waits for it,
+    then goes into the buyer's new cart instead of the order that was just placed."""
+    while True:
+        cart_id = get_cart_id(user_id)
+        if query_one("SELECT id FROM orders WHERE id = %s AND placed_at IS NULL FOR UPDATE", (cart_id,)):
+            return cart_id
+
+
 def cart_lines(cart_id):
     lines = query(
         """
@@ -82,8 +92,8 @@ def add_to_cart():
         raise ApiError("you cannot buy your own listing")
     if item["quantity"] == 0:
         raise ApiError("this item is out of stock")
-    cart_id = get_cart_id(g.user["id"])
     with transaction():
+        cart_id = lock_cart(g.user["id"])
         row = query_one(
             """
             INSERT INTO line_items (order_id, item_id, quantity) VALUES (%s, %s, %s)
@@ -102,14 +112,15 @@ def add_to_cart():
 @login_required
 def update_cart_line(item_id):
     quantity = int_field(body(), "quantity", min_value=0, max_value=10000)
-    cart_id = get_cart_id(g.user["id"])
-    if quantity == 0:
-        execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
-        return jsonify(item_id=item_id, quantity=0)
-    row = query_one(
-        "UPDATE line_items SET quantity = %s WHERE order_id = %s AND item_id = %s RETURNING quantity",
-        (quantity, cart_id, item_id),
-    )
+    with transaction():
+        cart_id = lock_cart(g.user["id"])
+        if quantity == 0:
+            execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
+            return jsonify(item_id=item_id, quantity=0)
+        row = query_one(
+            "UPDATE line_items SET quantity = %s WHERE order_id = %s AND item_id = %s RETURNING quantity",
+            (quantity, cart_id, item_id),
+        )
     if row is None:
         raise ApiError("that item is not in your cart", 404)
     return jsonify(item_id=item_id, quantity=row["quantity"])
@@ -118,8 +129,9 @@ def update_cart_line(item_id):
 @bp.delete("/cart/items/<int:item_id>")
 @login_required
 def remove_from_cart(item_id):
-    cart_id = get_cart_id(g.user["id"])
-    execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
+    with transaction():
+        cart_id = lock_cart(g.user["id"])
+        execute("DELETE FROM line_items WHERE order_id = %s AND item_id = %s", (cart_id, item_id))
     return jsonify(ok=True)
 
 
