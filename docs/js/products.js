@@ -117,7 +117,7 @@ async function load() {
   history.replaceState(
     null,
     "",
-    `/products?${params}`
+    `/docs/products.html?${params}`
   );
 
   try {

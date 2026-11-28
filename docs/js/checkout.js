@@ -27,7 +27,7 @@ function showEmpty() {
   document.getElementById("checkout-layout").replaceWith(
     el("div", { class: "card" },
       el("p", {}, "Your cart is empty, so there's nothing to check out."),
-      el("a", { class: "button", href: "/products" }, "Browse equipment"),
+      el("a", { class: "button", href: "/docs/products.html" }, "Browse equipment"),
     ),
   );
 }
