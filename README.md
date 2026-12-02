@@ -12,6 +12,13 @@ MS4: Implemented equipment review creation, editing, and deletion, expanded item
 # Ella Fortenbery
 Designed page-by-page visuals for "Order Confirmation", "My Orders", "Order Details", "Write / Edit Review", "Seller Dashboard", "My Listings", "Create / Edit Listing", "Maintenance and Certification Management", "Seller Orders / Fulfillment".
 
+- Built the Register page (duplicate-email and email-format checks), the
+  Profile page (view and edit, change password), Add Funds, and the
+  Previous Orders page.
+- Built account deletion (password confirmed, past orders kept).
+- Built the rentals UI: availability and pricing on the item page, the
+  booking flow, and the My Rentals page.
+
 # Colin Zeng
 - Implemented equipment search and browsing, including keyword search
   across equipment names and descriptions and filtering by category,
@@ -29,6 +36,17 @@ Designed page-by-page visuals for "Order Confirmation", "My Orders", "Order Deta
   with the team (credentials kept out of the repository).
 - Created the database schema by adding tables/attributes to support
   basic features (user, items, etc.).
+- Built the Seller Dashboard: restock listings, fulfill one item or a whole
+  order, see customers and reviews received, and an alert banner for
+  expired or expiring certifications.
+- Built the Create / Edit Listing page and listing removal. Listing the
+  same item in the same condition twice is rejected.
+- Built the Sales Analytics page (revenue by month, best sellers,
+  inventory turnover).
+- Expanded seed.sql to 52 users, 228 listings, and 150 orders over the
+  past year, with reviews, maintenance records, certifications, and rentals.
+- Shared styling and consistent navigation across pages, indexes for the
+  common lookups, and fixes for concurrent cart edits and duplicate listings.
 
 # Running locally
 ```
