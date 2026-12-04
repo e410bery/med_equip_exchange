@@ -19,6 +19,8 @@ Designed page-by-page visuals for "Order Confirmation", "My Orders", "Order Deta
 - Built the rentals UI: availability and pricing on the item page, the
   booking flow, and the My Rentals page.
 
+Also implemented all backend logic to support these functions.
+
 # Colin Zeng
 - Implemented equipment search and browsing, including keyword search
   across equipment names and descriptions and filtering by category,
