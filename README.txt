@@ -2,7 +2,7 @@ MedEquip Exchange - CompSci 316 Open Project, Final Submission
 
 Team: Zhong Zhao, Ella Fortenbery, Colin Zeng, Ben Goihman
 GitHub: https://github.com/e410bery/med_equip_exchange
-Demo video: ADD LINK AFTER RECORDING
+Demo video: https://drive.google.com/file/d/1ex1oqz0OiLTS6X03nh_9xI8Wxya4HBR7/view?usp=sharing
 
 
 What each of us built, and where to find it
