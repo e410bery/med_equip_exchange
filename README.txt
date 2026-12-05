@@ -44,6 +44,7 @@ Ella Fortenbery - Accounts, profile, funds, order history, rentals
   - Delete account (password confirmed, past orders kept).
   - Rentals: check availability for a date range, book a rental (rejects
     dates that are already booked), and a My Rentals page.
+  - Also implemented all backend logic to support these functions.
   Endpoints: routes/auth.py, routes/rentals.py, routes/shop.py
     POST   /api/register, POST /api/login, POST /api/logout
     GET    /api/me, PATCH /api/me, DELETE /api/me
